@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Website</title>
+
+  <style>
+    /* ===== Reset & Global Styles ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(56deg, #ececec, #51637f);
+      color: #222;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      width: 100%;
+      background-color: #ef890b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 80px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar img {
+      width: 130px;
+      height: 70px;
+    }
+
+    .navlinks {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .navlinks a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 600;
+      font-size: 17px;
+      transition: color 0.3s;
+    }
+
+    .navlinks a:hover {
+      color: #fff;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-group button {
+      background-color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .btn-group button:hover {
+      background-color: #333;
+    }
+
+    .btn-group a {
+      color: #000;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .btn-group button:hover a {
+      color: #fff;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 100px 10%;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    .hero-content .btn-primary {
+      background: #0078d7;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+
+    .hero-content .btn-primary:hover {
+      background: #005bb5;
+    }
+
+    .hero img {
+      width: 480px;
+      height: auto;
+      flex: 1;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ===== About Section ===== */
+    .about-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 10%;
+      background-color: #fff;
+      border-radius: 10px;
+      max-width: 1200px;
+      margin: 80px auto;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+      gap: 40px;
+    }
+
+    .about-left h2 {
+      font-size: 2.4rem;
+      color: #0078d7;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .about-left h2::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: #0078d7;
+      border-radius: 3px;
+    }
+
+    .about-left p {
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .about-left .btn {
+      display: inline-block;
+      background: #0078d7;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s;
+      font-weight: 500;
+    }
+
+    .about-left .btn:hover {
+      background: #005bb5;
+    }
+
+    .about-right img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* ===== Services Section ===== */
+    .service-section {
+      background: linear-gradient(124deg, #809cb0, #525c6a);
+      padding: 80px 10%;
+      border-radius: 10px;
+      max-width: 1200px;
+      margin: 80px auto;
+      color: #fff;
+    }
+
+    .service-section h2 {
+      font-size: 2.4rem;
+      color: #fff;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .service-section h2::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: #fff;
+      border-radius: 3px;
+    }
+
+    .service-section p {
+      color: #f3f3f3;
+      margin-bottom: 20px;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .service-item {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .service-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .service-item h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: #ffda79;
+    }
+
+    .service-item p {
+      font-size: 0.95rem;
+      color: #e9e9e9;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: 60px;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+    }
+
+    /* ===== Responsive Design ===== */
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        padding: 10px 20px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-left h2::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <a href="#"><img src="Screenshot_2025-11-05_124547-removebg-preview.png" alt="Logo" /></a>
+    <ul class="navlinks">
+      <li><a href="#Home">Home</a></li>
+      <li><a href="#About">About</a></li>
+      <li><a href="#Services">Services</a></li>
+      <li><a href="#Contact">Contact</a></li>
+    </ul>
+    <div class="btn-group">
+      <button><a href="Sign.html">Sign Up</a></button>
+      <button><a href="login.html">Log In</a></button>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero" id="Home">
+    <div class="hero-content">
+      <h1>Oggy and the Cockroaches</h1>
+      <p>
+        Oggy and the Cockroaches is a French animated comedy series about a blue cat, Oggy, who faces endless trouble from three mischievous roaches: Joey, Dee Dee, and Marky.
+      </p>
+      <a href="#About" class="btn-primary">Learn More</a>
+    </div>
+    <img src="oggy_and_the_cockroaches-removebg-preview.png" alt="Oggy" />
+  </section>
+
+  <!-- ===== About Section ===== -->
+  <section class="about-section" id="About">
+    <div class="about-left">
+      <h2>About Me</h2>
+      <p>
+        Hello! I'm <strong>Your Name</strong>, a creative and passionate web developer who loves crafting visually stunning and user-friendly websites.
+      </p>
+      <p>
+        I specialize in front-end development, UI/UX design, and responsive web experiences. I enjoy blending creativity with efficient code to bring ideas to life.
+      </p>
+      <p>
+        When I'm not coding, I love exploring new technologies and experimenting with creative projects.
+      </p>
+      <a href="#" class="btn">Read More</a>
+    </div>
+    <div class="about-right">
+      <img src="https://99designs-blog.imgix.net/blog/wp-content/uploads/2018/10/Web-design-vs-web-de.jpg?auto=format&q=60&fit=max&w=930" alt="Web Design" />
+    </div>
+  </section>
+
+  <!-- ===== Services Section ===== -->
+  <section class="service-section" id="Services">
+    <h2>My Services</h2>
+    <p>
+      I provide modern and high-quality web solutions designed to help businesses and individuals grow online.
+    </p>
+    <div class="service-list">
+      <div class="service-item">
+        <h3>💻 Web Development</h3>
+        <p>Responsive and high-performance websites built using the latest technologies.</p>
+      </div>
+      <div class="service-item">
+        <h3>🎨 UI/UX Design</h3>
+        <p>Intuitive and visually appealing designs that engage users effectively.</p>
+      </div>
+      <div class="service-item">
+        <h3>⚙️ SEO Optimization</h3>
+        <p>Boosting website visibility and ranking through proven SEO strategies.</p>
+      </div>
+      <div class="service-item">
+        <h3>🚀 Performance Tuning</h3>
+        <p>Enhancing speed, performance, and responsiveness for the best user experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>© 2025 Your Name | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
